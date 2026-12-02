@@ -61,6 +61,23 @@
                 <artifactId>commons-codec</artifactId>
                 <version>1.20.0</version>
             </dependency>
+            <!-- web3j 6.1.0 brings in Jackson 3 and vertx-core. Pin both to versions with the Snyk fixes. -->
+            <!-- Not jackson-bom: it also sets jackson-annotations to 2.22, older than jackson-databind 2.23.0 needs. -->
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>3.2.4</version>
+            </dependency>
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>3.2.4</version>
+            </dependency>
+            <dependency>
+                <groupId>io.vertx</groupId>
+                <artifactId>vertx-core</artifactId>
+                <version>5.1.10</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

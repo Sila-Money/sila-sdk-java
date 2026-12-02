@@ -1,6 +1,7 @@
 v1.5.0
     - Raised the minimum Java version from 17 to 21, because web3j 4.14.0 and later need Java 21
     - Upgraded web3j to 6.1.0 and jackson-databind to 2.23.0 for security
+    - Pinned vertx-core to 5.1.10 and Jackson 3 (tools.jackson.core) to 3.2.4, which web3j brings in, for security
     - Azure pipeline and GitHub workflows now build, test and release on Java 21 and 25
 
 v1.4.0
