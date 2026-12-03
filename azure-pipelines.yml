@@ -14,15 +14,12 @@ pool:
 variables:
   MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
 
-# Build and test on every supported LTS JDK. Java 17 is the SDK floor and runs the Sonar analysis and coverage.
+# Build and test on every supported LTS JDK. Java 21 is the SDK floor and runs the Sonar analysis and coverage.
 strategy:
   matrix:
-    jdk17:
-      jdkHome: $(JAVA_HOME_17_X64)
-      runSonar: 'true'
     jdk21:
       jdkHome: $(JAVA_HOME_21_X64)
-      runSonar: 'false'
+      runSonar: 'true'
     jdk25:
       jdkHome: $(JAVA_HOME_25_X64)
       runSonar: 'false'

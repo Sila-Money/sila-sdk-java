@@ -1,34 +1,45 @@
-v1.4.0
+v2.0.0 - 12/03/2026
+    - BREAKING: Raised the minimum Java version from 17 to 21, because web3j 4.14.0 and later
+      need Java 21. Applications on Java 17 must move to Java 21 before they use this version
+    - Upgraded web3j to 6.1.0 for security
+    - Removed the direct jackson-databind (Jackson 2) dependency. The SDK does not use it, and
+      web3j 6.x uses Jackson 3
+    - Pinned vertx-core to 5.1.10, Jackson 3 (tools.jackson.core) to 3.2.4 and Jackson 2
+      jackson-core to 2.23.0, which web3j brings in, for security
+    - Raised the minimum JDK in the CI and release workflows from 17 to 21; the Azure pipeline
+      now builds on 21 and 25 (dropped 17)
+
+v1.4.0 - 10/30/2026
     - Raised the minimum Java version from 11 to 17
     - Upgraded httpclient5 to 5.6.4, bcprov-jdk18on to 1.86, jackson-databind to 2.21.7 and Netty to 4.2.19.Final for security
     - Replaced live sandbox calls in tests with a local WireMock server
     - Azure pipeline and GitHub PR check now build and test on Java 17, 21 and 25
     - The User-Agent header now takes the SDK version from the pom (1.3.1 sent 1.3.0)
 
-v1.3.1
+v1.3.1 - 04/15/2026
     - Version bump only. The User-Agent header still reported 1.3.0
 
-v1.3.0
+v1.3.0 - 01/05/2026
     - Added SSN randomization for tests
     - Removed calls to MX from tests and mocked related tests
     - Upgraded packages and removed unneeded dependencies
     - Added handling for null responses
 
-v1.2.0
+v1.2.0 - 09/26/2025
     -Adding support for account_number filter in /get_accounts.
 
-v1.1.3
+v1.1.3 - 04/18/2025
     - Added remote_wallet_details to get_wallets response
 
-v1.1.2
+v1.1.2 - 04/15/2025
     - Added verification_uuid to doc upload request
     - Added verification_uuid_by_entity and accounts to request_kyc response
     - Added id_document to register request
 
-v1.1.1
+v1.1.1 - 12/05/2024
     - Removed calls to Plaid from tests
 
-v1.1.0
+v1.1.0 - 11/18/2024
 Enhancements:
     - Fixed certification_history type
 Deprecations:
@@ -36,26 +47,26 @@ Deprecations:
     - Removed Devices
     - Removed obsolete code
 
-v1.0.5
+v1.0.5 - 06/27/2024
     - Added walletId to register wallet
 
-v1.0.4
+v1.0.4 - 05/03/2024
     - Upgraded Bouncycastle, fixed broken tests
 
-v1.0.3
+v1.0.3 - 02/29/2024
     - Upgraded various packages for security.
 
-v1.0.2
+v1.0.2 - 10/31/2023
     - Added notices.txt
 
-v1.0.1
+v1.0.1 - 09/11/2023
 New Features:
     - Added support for /create_cko_testing_token.
     - Added support for /refund_debit_card.
 Enhancements:
     - Allowed skipVerification a new optional input field in /link_card.
 
-v0.2.51
+v0.2.51 - 07/04/2023
 New Features:
     - Added support for /statements.
     - Added support for /statements/<statement_id>.
@@ -69,36 +80,36 @@ Enhancements:
     - Added statements_enabled field to the response in /close_virtual_account.
     - Added provider a new optional input field in /link_card.
 
-v0.2.50-rc5
+v0.2.50-rc5 - 05/16/2023
 Hotfix:
     - Allowed reference as an optional input field for all API endpoint.
     - Added provider a new input field in /delete_card.
 
-v0.2.50-rc4
+v0.2.50-rc4 - 05/11/2023
 Hotfix:
     - Added request timeout as optional input field in SilaApi for all API endpoint.
 
-v0.2.50-rc3
+v0.2.50-rc3 - 04/11/2023
 Hotfix:
     - Added descriptor field to the response in /get_statements_data.
     - Added descriptor field to the response in /get_wallet_statement_data.
     - Added descriptor field to the response in /get_statement_transactions.
 
-v0.2.50-rc2
+v0.2.50-rc2 - 03/13/2023
 Hotfix:
     - Added docStrings for /get_statement_transactions.
     - Updated version of gson and jackson to resolved CVEs.
 
-v0.2.50-rc
+v0.2.50-rc - 03/09/2023
 Hotfix:
     - Added support for /get_statement_transactions.
 
-v0.2.50
+v0.2.50 - 12/05/2022
 New Features:
     - Added support for /get_wallet_statement_data.
     - Added support for /get_statements_data.
 
-v0.2.49
+v0.2.49 - 11/21/2022
 Enhancements:
     - Added provider field to the response in /link_account.
     - Added provider field to the response in /get_account_balance.
@@ -106,11 +117,11 @@ Enhancements:
 New Features:
     - Added support for MX integration in /link_account.
 
-v0.2.48-rc
+v0.2.48-rc - 08/01/2022
 Hotfix:
     - Updated the update_virtual_account endpoint's unit test case.
 
-v0.2.48
+v0.2.48 - 07/07/2022
 Enhancements:
     - Added registrationState a new optional input to the BusinessUser in /register.
     - Added registrationState a new optional input to the BusinessEntityMessage and added registrationState a new field to the response in /update/entity.
@@ -121,7 +132,7 @@ Enhancements:
 New Features:
     - Added support for upload multiple document in /documents.
 
-v0.2.44
+v0.2.44 - 06/07/2022
 Enhancements:
     - Added sila_available_balance and sila_pending_balance to the response in /get_wallet.
     - Allowed WIRE a new optional input to the processing_type and added mockWireAccountName a new optional input in /redeem_sila.
@@ -132,17 +143,17 @@ New Features:
     - Added support for /approve_wire.
     - Added support for /mock_wire_out_file.
 
-v0.2.43
+v0.2.43 - 05/04/2022
 Enhancements:
     - Allowed userHandle as an optional input and added sec_code string field to the response in /get_transactions.
     - Added new field web_debit_verified in the response for /link_account, /get_accounts and /update_account.
     - Internal code improvements.
 
-v0.2.41-rc
+v0.2.41-rc - 04/25/2022
 Hotfix:
     - Added new fields submitted, submitted_epoch and error_msg to the response in /get_transactions.
 
-v0.2.41
+v0.2.41 - 03/29/2022
 New Features:
     - Added support for /close_virtual_transaction.
     - Added support for /create_test_virtual_account_ach_transaction.
@@ -157,7 +168,7 @@ Enhancements:
     - Added achCreditEnabled and achDebitEnabled boolean fields to the response in /get_virtual_accounts.
     - Updated identityType input field as optional in /documents.
 
-v0.2.39
+v0.2.39 - 03/14/2022
 New Features:
     - Added support for /retry_webhook.
 Enhancements:
@@ -168,7 +179,7 @@ Enhancements:
     - Added kyc_level a new optional input in /check_kyc.
     - Added kyc_level a new optional input field in /check_instant_ach.
 
-v0.2.37
+v0.2.37 - 02/07/2022
 New Features:
     - Added support for /get_payment_methods.
     - Added support for /open_virtual_account.
@@ -182,7 +193,7 @@ Enhancements:
     - Added source_id and destination_id new optional inputs to the SearchFilters and added new fields source_id, destination_id, effective_date, effective_epoch,
     sila_ledger_type, destination_sila_ledger_type, ledger_account_id and destination_ledger_account_id to the response in /get_transactions.
 
-v0.2.36
+v0.2.36 - 01/19/2022
 Enhancements:
 	- Added reference in response for all API endpoint.
 	- Allowed CARD a new optional input to the processing_type in /redeem_sila.
@@ -190,19 +201,19 @@ Enhancements:
 	- Added new field errorCode in response for Instant ACH.
 	- Added new input fields queued,pending_confirmation,reversed,rollback and review in statuses array to the SearchFilters in /get_transactions.
 
-v0.2.30-rc3
+v0.2.30-rc3 - 12/29/2021
 Hotfix:
     - Allowed RequestKycResponse in response for /request_kyc.
 
-v0.2.30-rc2
+v0.2.30-rc2 - 12/17/2021
 Hotfix:
     - Added new field in response ("wallet_id") for /get_wallet and /get_wallets.
 
-v0.2.30-rc
+v0.2.30-rc - 11/30/2021
 Hotfix:
     - Added new param to the response ("qualification_details") in /check_instant_ach.
 
-v0.2.30
+v0.2.30 - 11/10/2021
 New Features:
 	- Added support for /link_card.
 	- Added support for /get_cards.
@@ -215,27 +226,27 @@ Enhancements:
 	- Added new param to the response ("card_name") in /get_transactions.
 	- Exposed RateLimit-Limit and RateLimit-Remaining parameters in header in APIs endpoint.
 
-v0.2.28
+v0.2.28 - 10/08/2021
    - Allowed "search filter" as optional for /get_institutions.
    - Added devices tag in response for /get_entity.
    - Added new optional param active in /update_account (for freeze and unfreeze account).
 
-v0.2.26
+v0.2.26 - 08/16/2021
    - Add new input "default" for /register_wallet.
    - Add new input "android_package_name" for /plaid_link_token.
    - Add new param in response (business_uuid) for /register (for business user only).
    - Allowed empty string to be added as input in API payload
 
-v0.2.24
+v0.2.24 - 07/06/2021
 New Features:
     -Adding support for /get_institutions.
 
-v0.2.23
+v0.2.23 - 05/20/2021
 New Features:
     -Adding support for /check_instant_ach.
     -Adding support for blockchain_address in /get_transactions.
 
-v0.2.22
+v0.2.22 - 05/20/2021
 In this release we included support for new endpoints and refactored some others.
 New Features:
     -Adding support for /plaid_update_link_token.
@@ -251,7 +262,7 @@ New Features:
     -Adding support for plaid_token_type in /link_account endpoint.
 
 
-v0.2.21
+v0.2.21 - 03/30/2021
 ENHANCEMENTS
 -Implementing singleton instance for SilaApi object in the refacotred packages.
 -Register method now uses builder pattern with specific request and response objects.
