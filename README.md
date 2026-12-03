@@ -1,6 +1,8 @@
 # Sila SDK for Java
 For this SDK you will need to use JDK 21 or later.
 
+**BREAKING CHANGE in 2.0.0**: The minimum Java version is now 21 (it was 17 in 1.4.0). Applications on Java 17 must move to Java 21 before they upgrade to 2.0.0.
+
 **NOTE**: This SDK is a release candidate.
 
 ### Using the SDK
